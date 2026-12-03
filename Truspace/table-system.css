@@ -1,0 +1,114 @@
+table.data-table,
+table.tkx,
+table.exr-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  color: #1f2937;
+  font-family: Inter, Arial, sans-serif;
+}
+
+table.data-table th,
+table.tkx th,
+table.exr-table th {
+  height: 48px;
+  padding: 0 14px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #edf0f3;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.25;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+table.data-table td,
+table.tkx td,
+table.exr-table td {
+  height: 64px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #edf0f3;
+  color: #334155;
+  font-size: 12.5px;
+  vertical-align: middle;
+}
+
+table.data-table tbody tr:hover td,
+table.tkx tbody tr:hover td,
+table.exr-table tbody tr:hover td {
+  background: #f8fafc;
+}
+
+table.data-table th:last-child,
+table.tkx th:last-child,
+table.exr-table th:last-child {
+  border-right: 0;
+}
+
+#ticketView table.tkx th,
+#ticketView table.tkx td {
+  height: 64px;
+  padding: 10px 14px;
+}
+
+#ticketView table.tkx th {
+  height: 48px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+}
+
+table.exr-table th.sel,
+table.exr-table td.sel {
+  width: 44px;
+  padding-right: 8px;
+  padding-left: 12px;
+  text-align: center;
+}
+
+table.exr-table .exr-sort {
+  color: inherit;
+  font: inherit;
+}
+
+table.exr-table .exr-sort:hover {
+  color: #0f766e;
+}
+
+#manualView table.data-table th,
+#itemView table.data-table th {
+  height: 48px;
+  padding: 0 14px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+}
+
+#manualView table.data-table td,
+#itemView table.data-table td {
+  height: 64px;
+  padding: 10px 14px;
+}
+
+#panel-tickets table.tkx th {
+  height: 48px;
+  padding: 0 14px;
+  background: #006978;
+  color: #475569;
+  font-size: 11px;
+}
+
+#panel-tickets table.tkx td {
+  height: 64px;
+  padding: 10px 14px;
+}
+
+#panel-tickets .tkx .snapbtn,
+#panel-tickets .tkx .snap {
+  width: 40px;
+  height: 40px;
+}
