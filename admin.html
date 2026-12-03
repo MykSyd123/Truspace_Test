@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html class="h-full bg-slate-50" lang="it">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Portale Operativo - Flusso di Lavoro Manuali</title>
+  <!-- Plain CSS (no Tailwind runtime): the page's own styles first, then the utility classes, as before -->
+  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin-utilities.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-shell h-full overflow-hidden text-slate-800 antialiased font-sans">
+  <!-- BEGIN: TopBar (identical to model-space2.html) -->
+  <header class="topbar" data-purpose="top-navigation-bar">
+    <div class="breadcrumb">
+      <a class="brand-word" href="admin.html" aria-label="Truspace">TRUSPACE</a>
+      <span class="top-divider" aria-hidden="true"></span>
+      <span class="breadcrumb-badge">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        CASA TEST LAYOUT
+      </span>
+    </div>
+    <div class="top-actions">
+      <button class="top-icon-btn" type="button" title="Sincronizza Cloud" aria-label="Sincronizza Cloud">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <button class="top-icon-btn" type="button" title="Notifiche" aria-label="Notifiche">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="notif-dot"></span>
+      </button>
+      <button class="top-icon-btn" type="button" title="Aiuto" aria-label="Aiuto">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="top-divider"></div>
+      <div class="user-avatar" data-purpose="user-avatar-badge">MS</div>
+    </div>
+  </header>
+  <!-- END: TopBar -->
+  <!-- BEGIN: LeftSidebar -->
+  <!-- Navigation bar reflecting the teal sidebar in the sketch -->
+  <aside
+    class="w-64 bg-[#0097a7] flex-shrink-0 flex flex-col justify-between text-white shadow-xl z-20 select-none overflow-hidden"
+    data-purpose="main-navigation-sidebar" id="sidebar">
+    <div class="overflow-x-hidden">
+      <!-- Navigation Links -->
+      <!-- <div class="breadcrumb-badge flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100">
+        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="white" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span class="sidebar-text whitespace-nowrap">CASA TEST LAYOUT</span>
+      </div> -->
+      <nav class="p-3 space-y-1 text-sm font-medium">
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100" href="#"
+          title="Le mie attività">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">Le mie attività</span>
+        </a>
+        <div
+          class="nav-item flex items-center justify-between px-3 py-2.5 rounded-lg text-teal-100 cursor-pointer group"
+          title="Documenti">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path
+                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            </svg>
+            <span class="sidebar-text whitespace-nowrap">Documenti</span>
+          </div>
+          <!-- Document action icons per sketch: (+) and (cloud) -->
+          <div class="sidebar-text flex items-center gap-1.5 opacity-80 group-hover:opacity-100">
+            <button class="hover:bg-[#006978] p-0.5 rounded text-xs" title="Aggiungi"><svg class="w-3.5 h-3.5"
+                fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg></button>
+            <button class="hover:bg-[#006978] p-0.5 rounded text-xs" title="Cloud"><svg class="w-3.5 h-3.5" fill="none"
+                stroke="currentColor" viewbox="0 0 24 24">
+                <path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 00-9.78 2.096A4.001 4.001 0 003 15z"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg></button>
+          </div>
+        </div>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100" href="model-space2.html"
+          title="3D">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round"
+              stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">3D</span>
+        </a>
+        <!-- Active Section 'Manuals' -->
+
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100" id="navTickets" href="#"
+          title="Ticket">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path
+              d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">Ticket</span>
+        </a>
+
+
+        <a class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white font-semibold"
+          id="navManuals" href="#" title="Manuali">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path
+              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">Manuali</span>
+        </a>
+
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100" href="#" title="Impostazioni">
+          <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path
+              d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+            </path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">Impostazioni</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-teal-100" id="navAdmin" href="#"
+          title="Admin">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor"
+            viewBox="0 0 30 30">
+            <path
+              d="M 18.5 3 C 13.806 3 10 6.806 10 11.5 C 10 12.542294 10.19765 13.536204 10.541016 14.458984 L 3 22 L 3 27 L 8 27 L 8 24 L 11 24 L 11 21 L 14 21 L 15.541016 19.458984 C 16.463796 19.80235 17.457706 20 18.5 20 C 23.194 20 27 16.194 27 11.5 C 27 6.806 23.194 3 18.5 3 z M 20.5 7 C 21.881 7 23 8.119 23 9.5 C 23 10.881 21.881 12 20.5 12 C 19.119 12 18 10.881 18 9.5 C 18 8.119 19.119 7 20.5 7 z"
+              stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+          <span class="sidebar-text whitespace-nowrap">Admin</span>
+        </a>
+      </nav>
+    </div>
+    <!-- Sleek Chevron Collapse/Expand Button Pinned at Bottom -->
+    <div class="p-3 flex-shrink-0">
+      <div class="collapse-btn-wrapper flex items-center justify-end">
+        <button aria-label="Comprimi barra laterale" class="collapse-btn p-2 text-teal-100 shadow-sm"
+          id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="Comprimi barra laterale">
+          <svg class="w-5 h-5 transition-transform duration-300 transform" fill="none" id="sidebarCollapseIcon"
+            stroke="currentColor" viewbox="0 0 24 24">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+  <!-- END: LeftSidebar -->
+  <!-- BEGIN: Secondary side panel: list of manuals -->
+  <!-- <aside id="admin-side-panel" aria-label="Elenco manuali">
+    <div class="asp-heading">
+      <div class="asp-eyebrow">Testing</div>
+      <div class="asp-title">Test</div>
+      <p class="asp-subtitle">TEst</p>
+    </div>
+
+  </aside> -->
+  <!-- END: Secondary side panel -->
+  <!-- BEGIN: MainContentWrapper -->
+  <div class="main-wrap flex-1 flex flex-col h-full overflow-hidden">
+    <!-- BEGIN: WorkflowInteractiveTabs -->
+    <!-- View Switcher allows exploring Panel 1 (Manuals), Panel 2 (Manual Items), and Panel 3 (Chronologia) smoothly -->
+    <div class="bg-white border-b border-slate-200 px-8 pt-3 flex items-center justify-between shadow-xs hidden">
+
+      <div class="flex space-x-6 text-sm font-semibold gap-2" id="workflowTabNav">
+        <button class="pb-3 border-b-2 border-teal-600 text-teal-700 flex items-center gap-2 font-bold"
+          id="tab-btn-manuals" onclick="switchView('panel-manuals')">
+          <span
+            class="w-5 h-5 rounded-full bg-slate-100 text-teal-800 text-xs flex items-center justify-center font-bold">1</span>
+          Manuali
+        </button>
+        <button class="pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2"
+          id="tab-btn-items" onclick="switchView('panel-items')" aria-label="Voci Manuale"><span
+            class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">2</span><span
+            id="tab2Label" class="">Manuale</span></button>
+        <button
+          class="hidden pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 cursor-pointer"
+          id="tab-btn-voce" onclick="switchView('panel-voce')"><span
+            class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">3</span><span
+            id="tabVoceLabel">Manuale Item</span></button>
+        <button
+          class="hidden pb-3 border-b-2 border-transparent text-slate-500 hover:text-slate-800 flex items-center gap-2 cursor-pointer"
+          id="tab-btn-tickets" onclick="openAllActivities()"><span id="tabTicketsNum"
+            class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">3</span><span
+            id="tab3Label">Ticket</span></button>
+      </div>
+      <!-- Quick toggle to see all stacked vertically as originally drawn -->
+      <button
+        class="text-xs bg-slate-100 hover:bg-[#006978] hover:text-white hidden text-slate-600 font-medium px-3 py-1 rounded border border-slate-300 flex items-center gap-1.5 transition"
+        id="stackModeBtn" onclick="toggleStackMode()">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span id="stackModeText" class="">Modalità A Schede (Singolo Livello)</span>
+      </button>
+    </div>
+    <!-- END: WorkflowInteractiveTabs -->
+    <!-- Scrollable container for the 3 panels -->
+    <main class="flex-1 overflow-y-auto p-6 md:p-8 bg-slate-100/60" id="mainScrollArea"
+      style="margin-bottom: calc(2rem * var(--tw-space-y-reverse));">
+      <!-- ======================================================== -->
+      <!-- BEGIN: PANEL 1 - Manuals Overview (Top Wireframe Section) -->
+      <!-- ======================================================== -->
+      <section class="bg-white shadow-sm border border-slate-200 p-6 transition-all" data-purpose="manuals-list-view"
+        id="panel-manuals">
+        <div class="flex items-center justify-between mb-6 pb-2 border-b border-slate-300">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Manuali</h1>
+            <p class="text-xs text-slate-500 mt-0.5">Seleziona un manuale per visualizzare i dettagli e le attività
+              correlate</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              class="hidden text-xs font-semibold text-rose-600 hover:text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-full items-center gap-1 transition shadow-xs"
+              id="clearAllColumnFiltersBtn" onclick="resetAllFiltersAndRefresh(false)" title="Azzera tutti i filtri">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+              Azzera Filtri Card
+            </button>
+            <!-- <span
+              class="text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 px-2.5 py-1 rounded-full"
+              id="manualsCountIndicator" style="visibility: hidden;">Mostrati 2 di 2 manuali</span> -->
+            <button type="button"
+              class="text-xs font-medium bg-white text-slate-600 border border-slate-300 px-2.5 py-1 hover:bg-slate-200 transition focus:outline-none focus:ring-2 focus:ring-slate-400"
+              id="manualDashToggle" aria-controls="manualDashBody" aria-expanded="false"
+              style="border-radius: 6px;">Mostra dashboard</button>
+          </div>
+        </div>
+        <!-- BEGIN: Dashboard (above the manuals table) -->
+        <div id="dash">
+          <div class="kg kpm" id="d-kpm"></div>
+          <div id="manualDashBody" class="hidden">
+            <div class="g3">
+              <div class="pn">
+                <div class="ph" title="Conta i manuali, per autore">Manuali per Autore</div>
+                <div class="lbox" id="manualDashAuthors"></div>
+              </div>
+              <div class="pn">
+                <div class="ph" title="Conta i manual item (attività) contenuti nei manuali, per categoria">Manuali Item
+                  per Categoria</div>
+                <div class="lbox category-columns" id="manualDashCategories"></div>
+                <div id="manualDashCategoryDrill" style="margin-top:8px;max-height:260px;overflow-y:auto"></div>
+              </div>
+            </div>
+            <!-- Combined chart: tickets (columns) + users (line) + manual updates (milestones) -->
+            <div id="manualCombo"></div>
+          </div>
+        </div>
+        <!-- END: Dashboard -->
+
+        <!-- Filter & Search Toolbar (Cerca...... + TUTTI) -->
+        <div class="flex flex-col gap-2.5 mb-6">
+          <div class="relative w-full">
+            <input autocomplete="off"
+              class="w-full pl-9 pr-8 py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-[#00b8b1] focus:border-[#00b8b1] shadow-xs placeholder-slate-400"
+              id="manualsSearchInput" placeholder="Cerca i manuali per testo..." type="text" />
+            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2"></path>
+              </svg>
+            </div>
+            <button
+              class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
+              id="manualsSearchClearBtn" title="Cancella ricerca" type="button">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+            </button>
+          </div>
+          <!-- Filters remain grouped on the row immediately above the manuals list. -->
+          <div class="flex flex-col sm:flex-row sm:justify-end gap-2.5 items-stretch">
+            <!-- TUTTI Filter Dropdown Button & Menu -->
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- <button type="button"
+                class="inline-flex items-center gap-1.5 px-3 py-3 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold shadow-xs transition focus:outline-none focus:ring-2 focus:ring-teal-500"
+                id="addManualBtn">+ Aggiungi manuale</button> -->
+              <button type="button" id="modifyManualBtn" disabled
+                class="px-3 py-3 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-teal-500">Modifica</button>
+              <button type="button" id="deleteManualBtn" disabled
+                class="px-3 py-3 rounded-lg border border-rose-200 bg-white text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-rose-500">Elimina</button>
+              <span id="manualSelectionCount" class="text-xs text-slate-500" aria-live="polite"></span>
+            </div>
+            <div class="relative flex-shrink-0" id="filterDropdownContainer">
+              <button aria-expanded="false" aria-haspopup="true"
+                class="w-full sm:w-auto px-5 py-2.5 border border-slate-300 rounded-lg text-sm font-semibold bg-white text-slate-700 flex items-center justify-between sm:justify-center gap-3 shadow-xs hover:text-teal-700 hover:border-teal-400 hover:bg-teal-50 transition focus:outline-none focus:ring-2 focus:ring-teal-500"
+                id="presetBtn" type="button">
+                <span class="tracking-wide" id="presetLabel">DEFAULT</span>
+                <span class="w-2 h-2 rounded-full bg-teal-600 hidden" id="presetDot"
+                  title="Il preset contiene filtri"></span>
+                <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" id="presetChevron"
+                  stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                </svg>
+              </button>
+              <div
+                class="hidden absolute right-0 mt-1.5 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-3 z-30 text-xs text-slate-700"
+                id="presetPanel" role="dialog" aria-label="Modifica preset DEFAULT">
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                  <div>
+                    <div class="font-bold text-slate-800 uppercase tracking-wide text-xs">Preset DEFAULT</div>
+                    <div class="text-[11px] text-slate-500">Filtri applicati all'apertura e dopo "Azzera tutti i filtri"
+                    </div>
+                  </div>
+                </div>
+                <div id="presetGroups"></div>
+                <div class="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-slate-300">
+                  <button class="text-[11px] font-semibold text-rose-600 hover:underline" id="presetClear"
+                    type="button">Svuota</button>
+                  <div class="flex gap-2">
+                    <button
+                      class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold"
+                      id="presetCancel" type="button">Annulla</button>
+                    <button class="px-3 py-1.5 rounded-lg bg-[#0097a7] hover:bg-[#006978] text-white font-semibold"
+                      id="presetSave" type="button">Salva preset</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Refresh / Reload button placed directly next to TUTTI filter button -->
+            <button aria-label="Ricarica e azzera filtri"
+              class="px-3.5 py-2 border border-slate-300 rounded-lg text-slate-700 hover:text-teal-700 hover:border-teal-400 hover:bg-teal-50 bg-white transition shadow-xs flex items-center justify-center gap-1.5 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              id="manualsRefreshBtn" onclick="handleRefreshClick()"
+              title="Ricarica tabella e reimposta ordinamento per scadenza (Rosso &gt; Giallo &gt; Verde)">
+              <svg class="w-4 h-4 transition-transform text-slate-600 group-hover:text-teal-700" fill="none"
+                id="refreshIcon" stroke="currentColor" viewbox="0 0 24 24">
+                <path
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                  stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+              </svg>
+              <span class="text-xs font-semibold hidden md:inline">AZZERA</span>
+            </button>
+          </div>
+        </div>
+        <!-- Manuals Cards List -->
+        <div>
+          <div class="min-w-[940px]">
+            <!-- Table Headers with Interactive Column Filter Dropdowns -->
+            <div class="flex items-center">
+              <div class="flex-none w-10 flex items-center justify-center">
+                <input type="checkbox" id="manualsSelectAll" class="rounded text-teal-600 focus:ring-teal-500"
+                  aria-label="Seleziona tutti i manuali" title="Seleziona tutti i manuali">
+              </div>
+              <div
+                class="flex-1 min-w-0 grid mn-grid gap-0 text-center font-bold text-slate-800 text-sm tracking-wide py-2 border-2 border-transparent select-none">
+                <!-- Col 0: ID -->
+                <div class="relative">
+                  <div class="w-full flex items-center justify-center px-2 py-1.5 select-none">ID</div>
+                </div>
+                <!-- Col 1: Titolo -->
+                <div class="relative" id="col-filter-wrapper-title">
+                  <button
+                    class="relative w-full flex items-center justify-center px-8 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    onclick="toggleColFilterMenu('menu-filter-title', event)" type="button">
+                    <span class="truncate">Titolo</span>
+                    <span class="absolute right-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-600 hidden"
+                      id="badge-dot-title" title="Filtro attivo"></span>
+                    <svg
+                      class="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 hover:text-teal-700 transition flex-shrink-0"
+                      fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                      <path
+                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                  </button>
+                  <!-- Titolo Filter Dropdown -->
+                  <div
+                    class="hidden absolute left-0 mt-1 w-64 bg-white rounded-xl shadow-xl border border-slate-200 py-2 px-3 z-40 text-left text-xs font-normal"
+                    id="menu-filter-title">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                      <span class="font-bold text-slate-800 text-xs uppercase tracking-wide">Filtra Titolo</span>
+                      <button class="text-[11px] font-semibold text-rose-600 hover:underline"
+                        onclick="clearColFilter('title')" type="button">Azzera</button>
+                    </div>
+                    <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input checked="" class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-title-radio" onchange="applySingleColFilter('title', '')" type="radio"
+                          value="" />
+                        <span>Tutti i titoli</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-title-radio" onchange="applySingleColFilter('title', 'PULIZIA FINESTRA')"
+                          type="radio" value="PULIZIA FINESTRA" />
+                        <span class="truncate">Pulizia Finestra</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-title-radio" onchange="applySingleColFilter('title', 'PULIZIA PORTA')"
+                          type="radio" value="PULIZIA PORTA" />
+                        <span class="truncate">Pulizia Porta</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-title-radio" onchange="applySingleColFilter('title', 'PULIZIA MICROONDE')"
+                          type="radio" value="PULIZIA MICROONDE" />
+                        <span class="truncate">Pulizia Microonde</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Col 3: Author -->
+                <div class="relative" id="col-filter-wrapper-author">
+                  <button
+                    class="relative w-full flex items-center justify-center px-8 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    onclick="toggleColFilterMenu('menu-filter-author', event)" type="button">
+                    <span class="truncate">Autore</span>
+                    <span class="absolute right-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-600 hidden"
+                      id="badge-dot-author" title="Filtro attivo"></span>
+                    <svg
+                      class="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 hover:text-teal-700 transition flex-shrink-0"
+                      fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                      <path
+                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                  </button>
+                  <!-- Author Filter Dropdown -->
+                  <div
+                    class="hidden absolute left-0 mt-1 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-3 px-3 z-40 text-left text-xs font-normal"
+                    id="menu-filter-author">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                      <span class="font-bold text-slate-800 text-xs uppercase tracking-wide">Filtra Autore</span>
+                      <button class="text-[11px] font-semibold text-rose-600 hover:underline"
+                        onclick="clearColFilter('author')" type="button">Azzera</button>
+                    </div>
+                    <div class="space-y-1.5">
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input checked="" class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-author-radio" onchange="applySingleColFilter('author', '')" type="radio"
+                          value="" />
+                        <span>Tutti</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-author-radio" onchange="applySingleColFilter('author', 'SISTO TAVANO')"
+                          type="radio" value="SISTO TAVANO" />
+                        <span>Sisto Tavano</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-author-radio" onchange="applySingleColFilter('author', 'MYKSYD')" type="radio"
+                          value="MYKSYD" />
+                        <span>MYKSYD</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <!-- Col: Categoria -->
+                <div class="relative" id="col-filter-wrapper-category">
+                  <button
+                    class="relative w-full flex items-center justify-center px-8 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    onclick="toggleColFilterMenu('menu-filter-category', event)" type="button">
+                    <span class="truncate">Categoria</span>
+                    <span class="absolute right-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-600 hidden"
+                      id="badge-dot-category" title="Filtro attivo"></span>
+                    <svg
+                      class="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 hover:text-teal-700 transition flex-shrink-0"
+                      fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                      <path
+                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                  </button>
+                  <!-- Categoria Filter Dropdown -->
+                  <div
+                    class="hidden absolute left-0 mt-1 w-56 bg-white rounded-xl shadow-xl border border-slate-200 py-3 px-3 z-40 text-left text-xs font-normal"
+                    id="menu-filter-category">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                      <span class="font-bold text-slate-800 text-xs uppercase tracking-wide">Filtra Categoria</span>
+                      <button class="text-[11px] font-semibold text-rose-600 hover:underline"
+                        onclick="clearColFilter('category')" type="button">Azzera</button>
+                    </div>
+                    <div class="space-y-1.5">
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input checked="" class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', '')" type="radio"
+                          value="" />
+                        <span>Tutti</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'MANUTENZIONE')"
+                          type="radio" value="MANUTENZIONE" />
+                        <span>Manutenzione</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'PULIZIE')"
+                          type="radio" value="PULIZIE" />
+                        <span>Pulizie</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'IMPIANTI')"
+                          type="radio" value="IMPIANTI" />
+                        <span>Impianti</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'IDRAULICA')"
+                          type="radio" value="IDRAULICA" />
+                        <span>Idraulica</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'ELETTRICO')"
+                          type="radio" value="ELETTRICO" />
+                        <span>Elettrico</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'SICUREZZA')"
+                          type="radio" value="SICUREZZA" />
+                        <span>Sicurezza</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'CLIMATIZZAZIONE')"
+                          type="radio" value="CLIMATIZZAZIONE" />
+                        <span>Climatizzazione</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-category-radio" onchange="applySingleColFilter('category', 'SANIFICAZIONE')"
+                          type="radio" value="SANIFICAZIONE" />
+                        <span>Sanificazione</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <!-- Col 4: Stato -->
+                <div class="relative" id="col-filter-wrapper-status">
+                  <button
+                    class="relative w-full flex items-center justify-center px-8 py-1.5 rounded-lg hover:bg-slate-100 cursor-pointer transition focus:outline-none focus:ring-1 focus:ring-teal-500"
+                    onclick="toggleColFilterMenu('menu-filter-status', event)" type="button">
+                    <span class="truncate">Stato</span>
+                    <span class="absolute right-6 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-teal-600 hidden"
+                      id="badge-dot-status" title="Filtro attivo"></span>
+                    <svg
+                      class="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 hover:text-teal-700 transition flex-shrink-0"
+                      fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                      <path
+                        d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
+                        stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                    </svg>
+                  </button>
+                  <!-- Stato Filter Dropdown -->
+                  <div
+                    class="hidden absolute left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-slate-200 py-3 px-3 z-40 text-left text-xs font-normal"
+                    id="menu-filter-status">
+                    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                      <span class="font-bold text-slate-800 text-xs uppercase tracking-wide">Filtra Stato</span>
+                      <button class="text-[11px] font-semibold text-rose-600 hover:underline"
+                        onclick="clearColFilter('status')" type="button">Azzera</button>
+                    </div>
+                    <div class="space-y-1.5">
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input checked="" class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-status-radio" onchange="applySingleColFilter('status', '')" type="radio"
+                          value="" />
+                        <span>Tutti</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-status-radio" onchange="applySingleColFilter('status', 'NEW')" type="radio"
+                          value="NEW" />
+                        <span>Nuovo</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-status-radio" onchange="applySingleColFilter('status', 'IN PROGRESS')"
+                          type="radio" value="IN PROGRESS" />
+                        <span>In corso</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-status-radio" onchange="applySingleColFilter('status', 'CLOSED')" type="radio"
+                          value="CLOSED" />
+                        <span>Chiuso</span>
+                      </label>
+                      <label
+                        class="flex items-center gap-2 text-slate-700 hover:bg-slate-50 p-1.5 rounded cursor-pointer font-medium">
+                        <input class="rounded text-teal-600 focus:ring-teal-500 col-filter-radio"
+                          name="filter-status-radio" onchange="applySingleColFilter('status', 'SUSPENDED')" type="radio"
+                          value="SUSPENDED" />
+                        <span>Sospeso</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-none w-[76px]" aria-hidden="true"></div>
+            </div>
+            <!-- Table Rows Container: Initial sorted order: RED (<20gg) first, YELLOW (20-40gg), then GREEN (>40gg) -->
+            <div class="space-y-0 mt-1" id="manualsRowsContainer">
+              <!-- Row 1: RED (< 20 gg) - Exp: 2026-10-15 (15 days remaining) -->
+              <div class="manual-row flex items-stretch" data-author="SISTO TAVANO" data-team="Pulitori"
+                data-days-remaining="15" data-deadline="ROSSO 2026-10-15" data-deadline-tier="RED"
+                data-desc="PULIZIA FINESTRA" data-priority="HIGH" data-status="NEW" data-title="PULIZIA FINESTRA"
+                data-category="PULIZIE" data-key="FINESTRA" data-snapshot="" data-id="106">
+                <div
+                  class="py-2 grid mn-grid border-2 border-slate-300 overflow-hidden shadow-xs divide-x-2 divide-slate-300 bg-white text-xs text-slate-900 text-center items-center transition-colors flex-1 min-w-0 manual-card cursor-pointer hover:bg-slate-50 "
+                  tabindex="0" role="link" aria-label="Apri manuale PULIZIA FINESTRA">
+                  <div
+                    class="p-3 bg-none text-slate-900 flex items-center justify-center font-mono font-semibold tabular-nums">
+                    106</div>
+                  <div class="p-3 bg-none text-slate-900 tracking-wider flex items-center justify-center">
+                    PULIZIA FINESTRA
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    SISTO TAVANO
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Pulizie
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    <span>
+                      Nuovo
+                    </span>
+                  </div>
+                </div>
+                <button type="button"
+                  class="manual-snap cursor-zoom-in flex-none w-[76px] self-stretch min-h-[76px] border-2 border-slate-300 overflow-hidden bg-slate-100 hover:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                  title="Ingrandisci snapshot del modello edificio"
+                  aria-label="Ingrandisci snapshot di PULIZIA FINESTRA"></button>
+              </div>
+
+              <!-- Row 2: YELLOW (20-40 gg) - Exp: 2026-11-05 (36 days remaining) -->
+              <div class="manual-row flex items-stretch" data-author="MYKSYD" data-team="Pulitori"
+                data-days-remaining="36" data-deadline="GIALLO 2026-11-05" data-deadline-tier="YELLOW"
+                data-desc="PULIZIA PORTA" data-priority="MEDIUM" data-status="IN PROGRESS" data-title="PULIZIA PORTA"
+                data-category="PULIZIE" data-key="PORTA" data-snapshot="" data-id="107">
+                <div
+                  class="py-2 grid mn-grid border-2 border-slate-300 overflow-hidden shadow-xs divide-x-2 divide-slate-300 bg-white text-xs text-slate-900 text-center items-center transition-colors flex-1 min-w-0 manual-card cursor-pointer hover:bg-slate-50"
+                  tabindex="0" role="link" aria-label="Apri manuale PULIZIA PORTA">
+                  <div
+                    class="p-3 bg-none text-slate-900 flex items-center justify-center font-mono font-semibold tabular-nums">
+                    107</div>
+                  <div class="p-3 bg-none text-slate-900 tracking-wider flex items-center justify-center">
+                    PULIZIA PORTA
+                  </div>
+                  <div class="p-3 bg-none text-slate-900  flex items-center justify-center">
+                    MYKSYD
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Pulizie
+                  </div>
+                  <div class="p-3 bg-none flex items-center justify-center">
+                    <span>
+                      In corso
+                    </span>
+                  </div>
+                </div>
+                <button type="button"
+                  class="manual-snap cursor-zoom-in flex-none w-[76px] self-stretch min-h-[76px] border-2 border-slate-300 overflow-hidden bg-slate-100 hover:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                  title="Ingrandisci snapshot del modello edificio"
+                  aria-label="Ingrandisci snapshot di PULIZIA PORTA"></button>
+              </div>
+              <!-- Row 3: GREEN (> 40 gg) - Exp: 2026-12-20 (81 days remaining) -->
+              <div class="manual-row flex items-stretch" data-author="SISTO TAVANO" data-team="Tecnici"
+                data-days-remaining="81" data-deadline="VERDE 2026-12-20" data-deadline-tier="GREEN"
+                data-desc="PULIZIA COMPUTER" data-priority="HIGH" data-status="CLOSED" data-title="PULIZIA COMPUTER"
+                data-category="MANUTENZIONE" data-key="COMPUTER" data-snapshot="" data-id="109">
+                <div
+                  class="py-2 grid mn-grid border-2 border-slate-300 overflow-hidden shadow-xs divide-x-2 divide-slate-300 bg-white text-xs text-slate-900 text-center items-center transition-colors flex-1 min-w-0 manual-card cursor-pointer hover:bg-slate-50"
+                  tabindex="0" role="link" aria-label="Apri manuale PULIZIA COMPUTER">
+                  <div
+                    class="p-3 bg-none text-slate-900 flex items-center justify-center font-mono font-semibold tabular-nums">
+                    109</div>
+                  <div class="p-3 bg-none text-slate-900 tracking-wider flex items-center justify-center">
+                    PULIZIA COMPUTER
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    MYKSYD
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Manutenzione
+                  </div>
+                  <div class="p-3 bg-none flex items-center justify-center">
+                    <span>
+                      Chiuso
+                    </span>
+                  </div>
+                </div>
+                <button type="button"
+                  class="manual-snap cursor-zoom-in flex-none w-[76px] self-stretch min-h-[76px] border-2 border-slate-300 overflow-hidden bg-slate-100 hover:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                  title="Ingrandisci snapshot del modello edificio"
+                  aria-label="Ingrandisci snapshot di PULIZIA COMPUTER"></button>
+              </div>
+
+              <div class="manual-row flex items-stretch" data-author="SISTO TAVANO" data-team="Pulitori"
+                data-days-remaining="81" data-deadline="VERDE 2026-12-20" data-deadline-tier="GREEN"
+                data-desc="PULIZIA MICROONDE" data-priority="LOW" data-status="NEW" data-title="PULIZIA MICROONDE"
+                data-category="PULIZIE" data-key="MICROONDE" data-snapshot="" data-id="108">
+                <div
+                  class="py-2 grid mn-grid border-2 border-slate-300 overflow-hidden shadow-xs divide-x-2 divide-slate-300 bg-white text-xs text-slate-900 text-center items-center transition-colors flex-1 min-w-0 manual-card cursor-pointer hover:bg-slate-50"
+                  tabindex="0" role="link" aria-label="Apri manuale PULIZIA MICROONDE">
+                  <div
+                    class="p-3 bg-none text-slate-900 flex items-center justify-center font-mono font-semibold tabular-nums">
+                    108</div>
+                  <div class="p-3 bg-none text-slate-900 tracking-wider flex items-center justify-center">
+                    PULIZIA MICROONDE
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    SISTO TAVANO
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Pulizie
+                  </div>
+                  <div class="p-3 bg-none flex items-center justify-center">
+                    <span>
+                      Nuovo
+                    </span>
+                  </div>
+                </div>
+                <button type="button"
+                  class="manual-snap cursor-zoom-in flex-none w-[76px] self-stretch min-h-[76px] border-2 border-slate-300 overflow-hidden bg-slate-100 hover:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                  title="Ingrandisci snapshot del modello edificio"
+                  aria-label="Ingrandisci snapshot di PULIZIA MICROONDE"></button>
+              </div>
+              <div class="manual-row flex items-stretch" data-author="Alice" data-team="Manutentori"
+                data-days-remaining="2" data-deadline="ROSSO 2026-10-12" data-deadline-tier="RED"
+                data-desc="Dettaglio procedura e matrice attività per la pulizia e sanificazione finestre"
+                data-priority="HIGH" data-status="NEW" data-title="TAVOLO" data-category="MANUTENZIONE"
+                data-key="TAVOLO" data-snapshot="" data-id="110">
+                <div
+                  class="py-2 grid mn-grid border-2 border-slate-300 overflow-hidden shadow-xs divide-x-2 divide-slate-300 bg-white text-xs text-slate-900 text-center items-center transition-colors flex-1 min-w-0 manual-card cursor-pointer hover:bg-slate-50"
+                  tabindex="0" role="link" aria-label="Apri manuale TAVOLO">
+                  <div
+                    class="p-3 bg-none text-slate-900 flex items-center justify-center font-mono font-semibold tabular-nums">
+                    110</div>
+                  <div class="p-3 bg-none text-slate-900 tracking-wider flex items-center justify-center">
+                    TAVOLO
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Alice
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    Manutenzione
+                  </div>
+                  <div class="p-3 bg-none text-slate-900 flex items-center justify-center">
+                    <span>
+                      Nuovo
+                    </span>
+                  </div>
+                </div>
+                <button type="button"
+                  class="manual-snap cursor-zoom-in flex-none w-[76px] self-stretch min-h-[76px] border-2 border-slate-300 overflow-hidden bg-slate-100 hover:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                  title="Ingrandisci snapshot del modello edificio"
+                  aria-label="Ingrandisci snapshot di TAVOLO"></button>
+              </div>
+            </div>
+            <!-- Empty State for Search / Filter -->
+            <div class="hidden border-2 border-dashed border-slate-300 p-8 text-center bg-slate-50/50"
+              id="manualsNoResults">
+              <div
+                class="w-12 h-12 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2"></path>
+                </svg>
+              </div>
+              <h1 class="text-sm font-bold text-slate-800">Nessun manuale trovato</h1>
+              <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Non sono stati trovati manuali
+                corrispondenti
+                ai
+                criteri di ricerca o filtro selezionati.</p>
+              <button
+                class="mt-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs shadow-xs transition"
+                id="manualsResetBtn" onclick="resetAllFiltersAndRefresh(true)" type="button">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path
+                    d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+                Reimposta filtri
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: PANEL 1 -->
+      <!-- ======================================================== -->
+      <!-- BEGIN: PANEL 2 - Manual Items (Middle Wireframe Section) -->
+      <!-- ======================================================== -->
+      <section class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 transition-all hidden"
+        data-purpose="manual-items-detail-view" id="panel-items">
+
+        <!-- Header of Panel 2 -->
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-3 border-b border-slate-100 gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span
+                class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200"
+                id="currentManualBadge">PULIZIA FINESTRA</span>
+              <span class="text-xs text-slate-400">|</span>
+              <span class="text-xs text-slate-500 font-medium">Gestione Voci</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-1" id="panelItemsMainTitle">Manuale
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="panelItemsSubtext">Dettaglio procedura e matrice attività per
+              la pulizia e sanificazione finestre</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchView('panel-manuals')"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+              </svg>
+              Torna ai Manuali
+            </button>
+          </div>
+        </div>
+
+        <!-- Master Item Box: Schema, Meta, Commenti & Users -->
+        <div class="border border-slate-300 rounded-xl overflow-hidden mb-5 shadow-xs" id="masterItemBox">
+          <div
+            class="bg-[#006978] text-white px-5 py-2.5 font-bold tracking-wider text-base uppercase flex justify-between items-center">
+            <span id="itemBannerTitle">PULIZIA FINESTRA</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 bg-white">
+            <!-- Schematic -->
+            <div class="lg:col-span-3 p-5 flex flex-col items-center justify-center schematic-box"
+              id="itemSchematicContainer">
+              <svg class="w-32 h-32 text-slate-700 stroke-current fill-none stroke-[2]" viewBox="0 0 100 100">
+                <path d="M12 44 L50 14 L88 44" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M20 44 L20 84 L80 84 L80 44" stroke-linecap="round"></path>
+                <rect class="fill-teal-50/70 stroke-teal-700" height="30" stroke-width="2" width="32" x="34" y="46">
+                </rect>
+                <line class="stroke-teal-700" stroke-width="1.5" x1="50" x2="50" y1="46" y2="76"></line>
+                <line class="stroke-teal-700" stroke-width="1.5" x1="34" x2="66" y1="61" y2="61"></line>
+              </svg>
+              <div class="mt-2 text-center">
+                <span
+                  class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-mono text-[10px] font-bold">DIAGRAMMA
+                  TECNICO</span>
+              </div>
+            </div>
+
+            <!-- Metadata Matrix -->
+            <div class="lg:col-span-5 p-5 text-sm">
+              <div class="grid grid-cols-2 gap-y-4 gap-x-2">
+                <div class="font-bold text-slate-500 uppercase text-xs">Numero ID</div>
+                <div class="font-mono font-semibold text-slate-900" id="itemMetaId">106</div>
+                <div class="font-bold text-slate-500 uppercase text-xs">Creato</div>
+                <div class="font-medium text-slate-800" id="itemMetaCreated">30 settembre 2026</div>
+                <div class="font-bold text-slate-500 uppercase text-xs">Autore</div>
+                <div class="font-semibold text-slate-900" id="itemMetaAuthor">Sisto Tavano</div>
+                <div class="font-bold text-slate-500 uppercase text-xs">Stato</div>
+                <div id="itemMetaStatusContainer">—</div>
+              </div>
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2" id="itemTagsContainer">
+                <span class="text-xs text-slate-500">Tag assegnati:</span>
+                <span class="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-medium">Manutenzione
+                  Ordinaria</span>
+                <span
+                  class="text-xs bg-teal-50 text-teal-700 px-2 py-0.5 rounded font-medium border border-teal-100">Interno</span>
+              </div>
+            </div>
+
+            <!-- Comments & Users -->
+            <div class="lg:col-span-4 flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-slate-200">
+              <div class="flex-1 p-4">
+                <div class="flex items-center justify-between pb-2 border-b border-slate-100 mb-3">
+                  <span class="font-bold text-xs uppercase tracking-wider text-slate-800">DESCRIZIONE</span>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap" id="manualDetailDescription"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- LIST OF THE VOCI (ACTIVITIES) OF THE MANUAL: each row opens its own Voce tab -->
+        <!-- ========================================================================= -->
+        <div class="rounded-xl overflow-hidden bg-white shadow-sm" id="integratedExecutionSection">
+
+          <!-- SUBTAB CONTENT 2: DETAILS (Attività collegate) -->
+          <div id="subtab-content-details" class="p-6 space-y-4 border border-black">
+            <div class="relative w-full">
+              <input autocomplete="off" aria-label="Cerca le voci del manuale"
+                class="w-full pl-9 pr-8 py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-[#00b8b1] focus:border-[#00b8b1] shadow-xs placeholder-slate-400"
+                id="itemsSearchInput" placeholder="Cerca le voci per testo..." type="text" />
+              <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2"></path>
+                </svg>
+              </div>
+              <button
+                class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
+                id="itemsSearchClearBtn" title="Cancella ricerca" type="button" aria-label="Cancella ricerca">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex flex-col items-start gap-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="font-bold text-slate-800 text-sm uppercase tracking-wide">Item
+                    Associate al Manuale</h2>
+                  <button type="button" id="actAdd"
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#00b8b1]">+
+                    Aggiungi</button>
+                </div>
+                <label
+                  class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none"><input
+                    type="checkbox" id="actSelAll"
+                    class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-500 cursor-pointer"
+                    aria-label="Seleziona tutte le attività"> Seleziona tutte</label>
+              </div>
+              <div class="flex flex-col items-end gap-1">
+                <div id="actToolbar"
+                  class="inline-flex rounded-lg border border-slate-300 overflow-hidden bg-white text-xs flex-none"
+                  role="toolbar" aria-label="Gestione attività">
+                  <button type="button" id="actDeact"
+                    class="px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed border-l border-slate-300 first:border-l-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#00b8b1]"
+                    disabled>Disattiva</button>
+                  <button type="button" id="actModify"
+                    class="px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed border-l border-slate-300 first:border-l-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#00b8b1]"
+                    disabled>Modifica</button>
+                  <button type="button" id="actViewSelected"
+                    class="px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed border-l border-slate-300 first:border-l-0 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#00b8b1]"
+                    disabled>Visualizza tabella</button>
+                  <!-- <button type="button" id="voceTicketViewSelected" disabled
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    Visualizza tabella
+                  </button> -->
+                </div>
+                <span id="actSelCount" class="text-xs text-slate-500" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="ms-backdrop" id="msBackdrop"></div>
+            <aside class="ms-panel" id="msPanel" aria-labelledby="msTitle" aria-hidden="true">
+              <header class="ms-head">
+                <div class="ms-head-text">
+                  <h2 id="msTitle">Manuale</h2>
+                  <p id="msSub">Configurazione manuale</p>
+                </div>
+                <button type="button" class="ms-close" id="msClose" aria-label="Chiudi le impostazioni">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"
+                    stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+              </header>
+              <div class="ms-tabs" role="tablist" aria-label="Sezioni delle impostazioni">
+                <button type="button" role="tab" id="msTab-general" aria-controls="msPane-general" aria-selected="true"
+                  data-ms-tab="general">Generale</button>
+                <button type="button" role="tab" id="msTab-advanced" aria-controls="msPane-advanced"
+                  aria-selected="false" tabindex="-1" data-ms-tab="advanced">Avanzate</button>
+              </div>
+              <div class="ms-body" id="msBody">
+                <div role="tabpanel" id="msPane-general" aria-labelledby="msTab-general"></div>
+                <div role="tabpanel" id="msPane-advanced" aria-labelledby="msTab-advanced" hidden></div>
+              </div>
+              <footer class="ms-foot" id="msFoot">
+                <div class="ms-confirm" id="msConfirm" role="alertdialog" aria-labelledby="msConfirmText" hidden>
+                  <p id="msConfirmText"></p>
+                  <div class="ms-foot-right"><button type="button" class="ms-btn"
+                      id="msConfirmNo">Indietro</button><button type="button" class="ms-btn ms-primary"
+                      id="msConfirmYes">Conferma</button></div>
+                </div>
+                <div class="ms-foot-row" id="msFootRow">
+                  <div class="ms-foot-left"><button type="button" class="ms-btn" id="msToggle">Disattiva</button><button
+                      type="button" class="ms-link-danger" id="msDelete">Elimina</button></div>
+                  <div class="ms-foot-right"><button type="button" class="ms-btn" id="msCancel">Annulla</button><button
+                      type="button" class="ms-btn ms-primary" id="msSave">Salva modifiche</button></div>
+                </div>
+              </footer>
+            </aside>
+
+            <div class="divide-y divide-slate-200 border border-slate-200 rounded-lg overflow-hidden"
+              id="itemActivitiesContainer">
+              <!-- Dynamically populated activities -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+      <!-- END: PANEL 2 -->
+      <!-- ======================================================== -->
+
+      <!-- ======================================================== -->
+      <!-- BEGIN: PANEL VOCE - one Voce: its details and the list of its tickets -->
+      <!-- ======================================================== -->
+      <section class="hidden bg-white rounded-xl shadow-sm border border-slate-200 p-6 transition-all"
+        data-purpose="voce-detail-view" id="panel-voce">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-3 border-b border-slate-100 gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span id="voceBadge"
+                class="text-xs font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200"></span>
+              <span class="text-xs text-slate-400">|</span>
+              <span class="text-xs text-slate-500 font-medium">Dettaglio Item</span>
+            </div>
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight mt-1" id="voceTitle"></h2>
+            <p class="text-xs text-slate-500 mt-0.5" id="voceSubtext"></p>
+          </div>
+          <button type="button" id="voceBack"
+            class="flex-none px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+            </svg>
+            Torna alle Manuale
+          </button>
+        </div>
+
+        <div id="voceCard" class="mb-2"></div>
+        <div class="space-y-3">
+          <div class="mb-6" id="voceSide">
+            <div class="flex gap-6 border-b border-slate-200" role="tablist" aria-label="Sezioni dell'Item"
+              id="voceSubTabs">
+              <button type="button" role="tab" id="voceTab-tickets" aria-controls="vocePane-tickets"
+                aria-selected="true" data-voce-tab="tickets" tabindex="0"
+                class="voce-subtab -mb-px border-b-2 px-1 pb-2.5 text-sm font-semibold transition cursor-pointer">Tickets<span
+                  id="voceTicketCount" class="ml-1 font-normal text-slate-400"></span></button>
+              <button type="button" role="tab" id="voceTab-tasks" aria-controls="vocePane-tasks" aria-selected="false"
+                data-voce-tab="tasks" tabindex="-1"
+                class="voce-subtab -mb-px border-b-2 px-1 pb-2.5 text-sm font-semibold transition cursor-pointer">Tasks<span
+                  id="voceTaskCount" class="ml-1 font-normal text-slate-400"></span></button>
+              <button type="button" role="tab" id="voceTab-comments" aria-controls="vocePane-comments"
+                aria-selected="false" data-voce-tab="comments" tabindex="-1"
+                class="voce-subtab -mb-px border-b-2 px-1 pb-2.5 text-sm font-semibold transition cursor-pointer">Commenti<span
+                  id="voceCommentCount" class="ml-1 font-normal text-slate-400"></span></button>
+              <button type="button" role="tab" id="voceTab-history" aria-controls="vocePane-history"
+                aria-selected="false" data-voce-tab="history" tabindex="-1"
+                class="voce-subtab -mb-px border-b-2 px-1 pb-2.5 text-sm font-semibold transition cursor-pointer">Cronologia<span
+                  id="voceHistoryCount" class="ml-1 font-normal text-slate-400"></span></button>
+              <button type="button" role="tab" id="voceTab-users" aria-controls="vocePane-users" aria-selected="false"
+                data-voce-tab="users" tabindex="-1"
+                class="voce-subtab -mb-px border-b-2 px-1 pb-2.5 text-sm font-semibold transition cursor-pointer">Utenti<span
+                  id="voceUserCount" class="ml-1 font-normal text-slate-400"></span></button>
+            </div>
+            <div id="vocePane-comments" role="tabpanel" aria-labelledby="voceTab-comments" class="pt-4">
+              <div id="voceCommentList" class="space-y-3"></div>
+              <div class="mt-4 flex items-end gap-2">
+                <textarea id="voceCommentInput" rows="2" maxlength="1000" placeholder="Scrivi un commento..."
+                  class="min-h-[44px] flex-1 resize-y rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500"></textarea>
+                <button type="button" id="voceCommentSend"
+                  class="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700">Invia</button>
+              </div>
+            </div>
+            <div id="vocePane-history" role="tabpanel" aria-labelledby="voceTab-history" class="hidden pt-4">
+              <ol id="voceHistoryList" class="space-y-3 border-l-2 border-slate-200 pl-4"></ol>
+            </div>
+            <div id="vocePane-tasks" role="tabpanel" aria-labelledby="voceTab-tasks" class="hidden pt-4">
+              <div id="voceTaskList" class="space-y-2"></div>
+            </div>
+            <div id="vocePane-users" role="tabpanel" aria-labelledby="voceTab-users" class="hidden pt-4">
+              <ul id="voceUserList"
+                class="divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200"></ul>
+              <div class="mt-4 flex flex-wrap items-end gap-2">
+                <input id="voceUserName" type="text" maxlength="80" placeholder="Nome utente" aria-label="Nome utente"
+                  class="min-w-[180px] flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500">
+                <select id="voceUserRole" aria-label="Ruolo"
+                  class="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none">
+                  <option>Assegnatario</option>
+                  <option>Revisore</option>
+                  <option>Osservatore</option>
+                </select>
+                <button type="button" id="voceUserAdd"
+                  class="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-700">Aggiungi</button>
+              </div>
+            </div>
+            <div id="vocePane-tickets" role="tabpanel" aria-labelledby="voceTab-tickets" class="hidden space-y-3 pt-4">
+              <div class="relative w-full">
+                <input autocomplete="off" aria-label="Cerca i ticket dell'item"
+                  class="w-full pl-9 pr-8 py-2 border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-[#00b8b1] focus:border-[#00b8b1] shadow-xs placeholder-slate-400"
+                  id="voceSearchInput" placeholder="Cerca i ticket per testo..." type="text" />
+                <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="2"></path>
+                  </svg>
+                </div>
+                <button
+                  class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none"
+                  id="voceSearchClearBtn" title="Cancella ricerca" type="button" aria-label="Cancella ricerca">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600">
+                  <input type="checkbox" id="voceTicketSelectAll"
+                    class="h-4 w-4 rounded border-slate-400 text-teal-600 focus:ring-teal-500"
+                    aria-label="Seleziona tutti i ticket visibili">
+                  Seleziona tutti
+                </label>
+                <div class="flex items-center gap-2">
+                  <span id="voceTicketSelectionCount" class="text-xs text-slate-500" aria-live="polite"></span>
+                  <button type="button" id="voceTicketViewSelected" disabled
+                    class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    Visualizza tabella
+                  </button>
+                </div>
+              </div>
+              <div class="divide-y divide-slate-200 border border-slate-200 rounded-lg overflow-hidden"
+                id="voceTicketsContainer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- END: PANEL VOCE -->
+
+      <!-- ======================================================== -->
+      <!-- BEGIN: PANEL 3 - All Manual Item Activities -->
+      <!-- ======================================================== -->
+
+      <!-- Activity list using the existing dashboard and table design -->
+      <section class="hidden bg-white shadow-sm border border-slate-200 overflow-hidden transition-all"
+        data-purpose="tickets-grid-view" id="panel-tickets" data-mode="list">
+
+        <!-- DASHBOARD OF MANUAL ITEM ACTIVITIES -->
+        <div id="tkdash" class="bg-white transition-all" style="padding: 10px 5px;">
+          <div class="dh items-center">
+
+            <div style="font-size:16px;font-weight:700"></div>
+            <div style="color:black; font-size:13px;"></div>
+
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip" id="td-cnt"
+                style="cursor:default; visibility: hidden;"></span>
+              <button type="button" class="btn" id="td-rst" title="Azzera i filtri delle attività"
+                style="display:none;color:#e11d48;background:#fff1f2;border:1px solid #fecdd3;border-radius:999px;padding:4px 12px;gap:6px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18"></path>
+                </svg>
+                Azzera Filtri Card
+              </button>
+              <button type="button"
+                class="text-xs font-medium bg-white text-slate-600 border border-slate-300 px-2.5 py-1 rounded-full hover:bg-slate-200 transition focus:outline-none focus:ring-2 focus:ring-slate-400"
+                data-tg id="td-tg" aria-controls="td-body" aria-expanded="false">Mostra dashboard</button>
+              <button type="button"
+                class="text-xs font-medium bg-white text-slate-600 border border-slate-300 px-2.5 py-1 rounded-full hover:bg-slate-200 transition focus:outline-none focus:ring-2 focus:ring-slate-400"
+                id="td-combo-toggle" aria-controls="td-combo-panel" aria-expanded="false">Mostra grafico esteso</button>
+            </div>
+          </div>
+          <div class="kg kpm" id="td-kpm"></div>
+          <div id="td-body" hidden>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+              <div id="td-bc" style="display:flex;align-items:center;gap:4px;flex-wrap:wrap"></div>
+              <div id="td-open"></div>
+            </div>
+            <div id="td-chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div>
+            <div class="g3">
+              <div class="pn">
+                <div class="ph" id="td-lph"></div>
+                <div class="lbox" id="td-hb"></div>
+              </div>
+              <div class="pn">
+                <div class="ph" id="td-dt"></div>
+                <div class="pb" id="td-dn"
+                  style="gap:6px;align-items:flex-end;justify-content:flex-start;overflow-x:auto">
+                </div>
+              </div>
+              <div class="pn">
+                <div class="ph">Per priorit&agrave;</div>
+                <div class="pb" id="td-vb" style="gap:8px;align-items:flex-end"></div>
+              </div>
+            </div>
+          </div>
+          <div id="td-combo-panel" hidden>
+            <!-- Combined chart: tickets (columns) + users (line) + manual updates (milestones) -->
+            <div id="ticketCombo"></div>
+          </div>
+
+        </div>
+
+        <!--SEARCH + DEFAULT preset (inside the grey bar)-->
+        <div class="tkx-bar">
+          <div class="tkx-left">
+
+
+            <div class="tkx-sr relative">
+              <!-- <label class="tkx-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg><input id="tkSearch" type="search" placeholder="Search on titles"
+                aria-label="Search on titles"></label> -->
+              <input autocomplete="off"
+                class="tkx-search pl-9 pr-8 py-2.5 border border-slate-300 rounded-lg text-xs md:text-sm focus:ring-2 focus:ring-[#0ea5ae] focus:border-[#0ea5ae] shadow-xs placeholder-slate-400"
+                id="tkSearch" placeholder="Cerca le attività per testo..." type="text" />
+              <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="2"></path>
+                </svg>
+              </div>
+              <!--DEFAULT-->
+              <div class="relative flex-shrink-0" id="filterDropdownContainerer">
+                <button aria-expanded="false" aria-haspopup="true"
+                  class="w-full sm:w-auto px-5 py-2 border border-slate-300 rounded-lg text-sm font-semibold bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-between sm:justify-center gap-3 shadow-xs transition"
+                  id="tkPresetBtn" type="button">
+                  <span class="tracking-wide" id="tkPresetLabel">DEFAULT</span>
+                  <span class="w-2 h-2 rounded-full bg-teal-600 hidden" id="tkPresetDot"
+                    title="Il preset contiene filtri"></span>
+                  <svg class="w-4 h-4 text-slate-500 transition-transform duration-200" fill="none" id="tkPresetChevron"
+                    stroke="currentColor" viewbox="0 0 24 24">
+                    <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+                  </svg>
+                </button>
+                <div
+                  class="hidden absolute right-0 mt-1.5 w-80 bg-white rounded-xl shadow-xl border border-slate-200 p-3 z-30 text-xs text-slate-700"
+                  id="tkPresetPanel" role="dialog" aria-label="Modifica preset DEFAULT">
+                  <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-300">
+                    <div>
+                      <div class="font-bold text-slate-800 uppercase tracking-wide text-xs">Preset DEFAULT</div>
+                      <div class="text-[11px] text-slate-500">Ordina per scadenza più vicina e filtra per autore,
+                        assegnatario, team o attività
+                      </div>
+                    </div>
+                  </div>
+                  <div id="tkPresetGroups" class="max-h-[60vh] overflow-y-auto"></div>
+                  <div class="flex items-center justify-between gap-2 pt-2 mt-1 border-t border-slate-300">
+                    <button class="text-[11px] font-semibold text-rose-600 hover:underline" id="tkPresetClear"
+                      type="button">Svuota</button>
+                    <div class="flex gap-2">
+                      <button
+                        class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold"
+                        id="tkPresetCancel" type="button">Annulla</button>
+                      <button class="px-3 py-1.5 rounded-lg bg-[#0097a7] hover:bg-[#006978] text-white font-semibold"
+                        id="tkPresetSave" type="button">Salva preset</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+
+
+            <div class="tkx-act" role="toolbar" aria-label="Gestione attività">
+              <button type="button" id="tkxSelAll" style="visibility: hidden">Seleziona tutto</button>
+              <button type="button" id="tkxAdd" style="visibility: hidden">+ Aggiungi</button>
+              <button type="button" id="tkxRemove" style="visibility: hidden;" disabled>Rimuovi</button>
+              <span class="tkx-sel" id="tkxSelInfo" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="tkx-tools">
+            <button type="button" class="tkx-ic" id="tkxRefresh" aria-label="Aggiorna e ripristina le colonne"
+              title="Aggiorna e ripristina le colonne"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M21 12a9 9 0 01-15.5 6.2M3 12A9 9 0 0118.5 5.8M18.5 2v4h-4M5.5 22v-4h4" />
+              </svg></button>
+            <span class="tkx-time" id="tkxTime"></span><span class="sep"></span>
+            <button type="button" class="tkx-ic" id="tkxClear" aria-label="Azzera filtri" title="Azzera filtri"
+              style="color:var(--acc)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 20H9L4 15l9-9 7 7-6 7M9 20l-5-5" />
+              </svg></button>
+            <button type="button" class="tkx-ic" id="tkxCols" aria-label="Colonne" title="Colonne"><svg width="18"
+                height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path
+                  d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"
+                  fill="currentColor" stroke="none" />
+              </svg></button>
+            <span class="sep"></span>
+            <button type="button" class="tkx-ic" id="tkxMine" aria-label="Mostra i ticket assegnati a me"
+              aria-pressed="false" title="Mostra i ticket assegnati a me"><svg width="18" height="18"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21a8 8 0 0116 0" />
+              </svg></button>
+            <button type="button" class="tkx-ic" id="tkxActive" aria-label="Filtri attivi" title="Filtri attivi"><svg
+                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 4h18l-7 8.5V19l-4 2v-8.5z" fill="currentColor" />
+              </svg></button>
+            <span class="sep"></span>
+            <button type="button" class="tkx-ic" id="tkxGear" aria-label="Impostazioni" title="Impostazioni"><svg
+                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z" />
+              </svg></button>
+          </div>
+        </div>
+        <div class="tkx-wrap">
+          <table class="tkx" id="tkxGrid"></table>
+        </div>
+        <div class="tkx-foot">
+          <span id="tkxInfo"></span>
+          <nav class="tkx-pg" id="tkxPager" aria-label="Paginazione"></nav>
+          <label class="tkx-ps"><select id="tkxSize" aria-label="Elementi per pagina">
+              <option>12</option>
+              <option>24</option>
+              <option selected>48</option>
+              <option>96</option>
+            </select><span>Elementi per pagina</span></label>
+        </div>
+
+
+        <!-- Ticket page: opened from a row of the grid -->
+        <div id="tkDetail" class="space-y-4">
+          <div
+            class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-3 border-b border-slate-100 gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 text-xs">
+                <span id="tkvBadge"
+                  class="px-2 py-0.5 rounded border border-teal-200 bg-teal-50 text-teal-700 font-bold uppercase tracking-wide"></span>
+                <span class="text-slate-300">|</span>
+                <span id="tkvCtx" class="text-slate-500 truncate"></span>
+              </div>
+              <h2 id="tkvTitle" class="mt-1 text-2xl font-black text-slate-900 tracking-tight"></h2>
+            </div>
+            <div class="flex items-center gap-2 flex-none">
+              <button type="button" id="tkvBack"
+                class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-100 flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path d="M15 19l-7-7 7-7" />
+                </svg>
+                Torna alla Item
+              </button>
+            </div>
+          </div>
+          <div class="border border-slate-300 rounded-xl overflow-hidden mb-3 shadow-sm bg-white">
+            <div id="tkPane-details" role="region" aria-label="Dettagli ticket"></div>
+            <nav role="tablist" id="tkTabs" aria-label="Sezioni del ticket"
+              class="flex min-w-0 overflow-x-auto px-3 bg-white border-b border-slate-200">
+              <button type="button" role="tab" class="itab" id="tkTab-exec" data-tktab="exec" aria-selected="true"
+                aria-controls="tkPane-exec"><span>Esecuzione</span></button>
+              <button type="button" role="tab" class="itab" id="tkTab-comments" data-tktab="comments"
+                aria-selected="false" aria-controls="tkPane-comments" tabindex="-1"><span>Commenti</span><span
+                  class="cnt" id="tkCnt-comments">0</span></button>
+              <button type="button" role="tab" class="itab" id="tkTab-history" data-tktab="history"
+                aria-selected="false" aria-controls="tkPane-history" tabindex="-1"><span>Cronologia</span><span
+                  class="cnt" id="tkCnt-history">0</span></button>
+              <button type="button" role="tab" class="itab" id="tkTab-users" data-tktab="users" aria-selected="false"
+                aria-controls="tkPane-users" tabindex="-1"><span>Utenti</span><span class="cnt"
+                  id="tkCnt-users">0</span></button>
+            </nav>
+            <div class="min-w-0 p-4 md:p-6" id="tkvBody" hidden>
+              <div id="tkPane-exec" role="tabpanel" aria-labelledby="tkTab-exec"></div>
+              <div id="tkPane-comments" role="tabpanel" aria-labelledby="tkTab-comments" hidden></div>
+              <div id="tkPane-history" role="tabpanel" aria-labelledby="tkTab-history" hidden></div>
+              <div id="tkPane-users" role="tabpanel" aria-labelledby="tkTab-users" hidden></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Execution form: moved into the ticket page (Esecuzione tab) by tickets-board.js; not part of Voci Manuale -->
+      <div id="executionFormHolder" class="hidden">
+        <!-- SUBTAB CONTENT 1: EXECUTION (Integrated Mockup Content) -->
+        <div id="subtab-content-execution" class="hidden p-6 md:p-8 space-y-8">
+
+          <!-- 1. Checklist Section with circle-check icon -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-bold text-teal-700 tracking-tight">Checklist</h3>
+              <!-- Circular checkmark icon from image -->
+              <svg class="w-5 h-5 text-slate-800 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+
+            <!-- Interactive checklist tasks matching image exactly -->
+            <div class="space-y-3 pl-1" id="executionChecklistContainer">
+              <!-- Checkbox item 1 -->
+              <label
+                class="flex items-center gap-3 text-slate-800 font-medium text-sm tracking-wide uppercase cursor-pointer select-none group">
+                <input type="checkbox" checked
+                  class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-700 cursor-pointer">
+                <span class="group-hover:text-teal-700 transition" id="checkItemLabel1">APRIRE FINESTRA</span>
+              </label>
+              <!-- Checkbox item 2 -->
+              <label
+                class="flex items-center gap-3 text-slate-800 font-medium text-sm tracking-wide uppercase cursor-pointer select-none group">
+                <input type="checkbox"
+                  class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-700 cursor-pointer">
+                <span class="group-hover:text-teal-700 transition" id="checkItemLabel2">CHIUDI FINESTRA</span>
+              </label>
+              <!-- Additional tasks dynamically injected per manual -->
+              <div id="extraChecklistItems" class="space-y-3"></div>
+              <!-- <div class="flex flex-wrap gap-4 pt-2" role="group" aria-label="Azioni checklist">
+                  <button type="button" id="ChlAdd"
+                    class="rounded-lg border border-blue-600 bg-[#0097a7] px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1">+
+                    Aggiungi</button>
+                  <button type="button" id="ChlToggle"
+                    class="rounded-lg bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1">Conferma</button>
+                  <button type="button" id="ChlRemove"
+                    class="rounded-lg border border-rose-600 bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1">Rimuovi</button>
+                </div> -->
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <hr class="border-slate-200">
+
+          <!-- 2. Report Form Section (Date, Time, Final result, Attachment) -->
+          <div class="space-y-5">
+            <h3 class="text-base font-bold text-teal-700 tracking-tight">Rapporto</h3>
+            <p id="executionValidationMessage"
+              class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-700"
+              role="alert" aria-live="assertive"></p>
+
+            <div class="max-w-xl space-y-4 text-sm">
+              <!-- Date input -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 items-center gap-3">
+                <label class="font-bold text-slate-800" for="reportDateInput">Data</label>
+                <div class="sm:col-span-3">
+                  <input type="date" id="reportDateInput" aria-required="true"
+                    class="w-full bg-slate-100 hover:bg-slate-200/70 focus:bg-white border-0 focus:ring-2 focus:ring-teal-600 rounded px-3 py-2 text-slate-700 text-sm placeholder-slate-400 font-mono transition">
+                </div>
+              </div>
+
+              <!-- Time input -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 items-center gap-3">
+                <label class="font-bold text-slate-800" for="reportTimeInput">Ora</label>
+                <div class="sm:col-span-3">
+                  <input type="time" id="reportTimeInput" aria-required="true"
+                    class="w-full bg-slate-100 hover:bg-slate-200/70 focus:bg-white border-0 focus:ring-2 focus:ring-teal-600 rounded px-3 py-2 text-slate-700 text-sm placeholder-slate-400 font-mono transition">
+                </div>
+              </div>
+
+              <!-- Final result with thumbs up / down -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 items-center gap-3">
+                <span class="font-bold text-slate-800">Esito finale</span>
+                <div class="sm:col-span-3 flex items-center gap-3">
+                  <button type="button" id="thumbUpBtn" onclick="toggleResultThumb('up')"
+                    class="p-2 rounded-lg text-white bg-green-600 hover:bg-green-700 transition border border-green-600 hover:border-green-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-1"
+                    title="Esito Positivo">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                      <path
+                        d="M2 20h2c.55 0 1-.45 1-1v-9c0-.55-.45-1-1-1H2v11zm19.83-7.12c.11-.25.17-.52.17-.8 0-1.1-.9-2-2-2h-5.5l.92-4.65c.05-.22.02-.46-.08-.66-.23-.45-.52-.86-.88-1.22L14 3.12 7.59 9.53C7.22 9.9 7 10.42 7 11v7c0 1.1.9 2 2 2h8c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-.12z" />
+                    </svg>
+                  </button>
+                  <button type="button" id="thumbDownBtn" onclick="toggleResultThumb('down')"
+                    class="p-2 rounded-lg text-white bg-rose-600 hover:bg-rose-700 transition border border-rose-600 hover:border-rose-700 cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1"
+                    title="Esito Negativo">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                      <path
+                        d="M22 4h-2c-.55 0-1 .45-1 1v9c0 .55.45 1 1 1h2V4zM2.17 11.12c-.11.25-.17.52-.17.8 0 1.1.9 2 2 2h5.5l-.92 4.65c-.05.22-.02.46.08.66.23.45.52.86.88 1.22L10 20.88l6.41-6.41c.37-.37.59-.89.59-1.47V6c0-1.1-.9-2-2-2H7c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v.12z" />
+                    </svg>
+                  </button>
+                  <span id="resultStatusLabel" class="text-xs font-semibold text-slate-500 italic">Nessun esito
+                    selezionato</span>
+                </div>
+              </div>
+
+              <!-- Attachment row -->
+              <div class="grid grid-cols-1 sm:grid-cols-4 items-center gap-3">
+                <span class="font-bold text-slate-800">Allegato</span>
+                <div class="sm:col-span-3">
+                  <button type="button" onclick="document.getElementById('hiddenFileInput').click()"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 border-[#00b8b1] hover:border-[#009d98] bg-[#00b8b1] hover:bg-[#009d98] text-white rounded text-xs font-semibold border transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#00b8b1] focus:ring-offset-1">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+                    </svg>
+                    Carica allegato/foto
+                  </button>
+                  <input type="file" id="hiddenFileInput" class="hidden">
+                  <span class="text-xs text-slate-400 ml-2" id="attachmentName">Nessun file selezionato</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <hr class="border-slate-200">
+
+          <!-- 3. Notes Section with large light gray box -->
+          <div class="space-y-3">
+            <h3 class="text-base font-bold text-teal-700 tracking-tight">Note</h3>
+            <textarea id="executionNotesInput" rows="5"
+              placeholder="Inserisci note operative, rilievi o anomalie riscontrate durante l'esecuzione..."
+              class="w-full bg-slate-100 hover:bg-slate-200/50 focus:bg-white border-0 focus:ring-2 focus:ring-teal-600 rounded-lg p-4 text-sm text-slate-800 placeholder-slate-400 transition resize-y"></textarea>
+          </div>
+
+          <!-- Action buttons: Salva esecuzione -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-slate-100">
+            <span class="text-xs text-slate-400">Modulo integrato con sincronizzazione stato attività</span>
+            <div class="flex flex-wrap items-center justify-end gap-6">
+              <button type="button" id="executionSaveBtn" onclick="saveExecutionReport()"
+                class="inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-bold text-white shadow-sm transition border-[#00b8b1] hover:border-[#009d98] bg-[#00b8b1] hover:bg-[#009d98] focus:outline-none focus:ring-2 focus:ring-[#00b8b1] focus:ring-offset-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Salva
+              </button>
+              <button type="button" id="executionCompleteBtn" onclick="ExitExecutionReport()"
+                class="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-black border border-slate-300 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-[#00b8b1] focus:ring-offset-1">
+                Conferma e esci
+              </button>
+              <!-- <button type="button" id="executionDeleteBtn"
+                  class="inline-flex items-center gap-2 rounded-lg border border-rose-600 bg-rose-600 px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1">
+                  Elimina ticket
+                </button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="tkxPop" class="hidden" role="dialog"></div>
+    </main>
+  </div>
+  <!-- END: MainContentWrapper -->
+  <div class="ms-backdrop" id="activityEditBackdrop"></div>
+  <aside class="ms-panel" id="activityEditPanel" aria-labelledby="activityEditTitle" aria-hidden="true">
+    <header class="ms-head">
+      <div class="ms-head-text">
+        <h2 id="activityEditTitle">Manual Item</h2>
+        <p id="activityEditSub">Modifica i dettagli e i task dell’item.</p>
+      </div>
+      <button type="button" class="ms-close" id="activityEditClose" aria-label="Chiudi">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6"
+          stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </header>
+    <form id="activityEditForm" class="activity-edit-form" novalidate>
+      <div class="ms-body" id="activityEditFields"></div>
+      <p id="activityEditError" class="activity-edit-error" role="alert" hidden></p>
+      <footer class="ms-foot">
+        <div class="ms-foot-right">
+          <button type="button" class="ms-btn" id="activityEditCancel">Annulla</button>
+          <button type="submit" class="ms-btn ms-primary" id="activityEditSave">Salva</button>
+        </div>
+      </footer>
+    </form>
+  </aside>
+  <!-- BEGIN: InteractiveTabAndStackScript -->
+  <script src="tab-and-view-orchestration.js"></script>
+  <!-- END: InteractiveTabAndStackScript -->
+  <script src="ticket-calendar.js"></script>
+  <script src="manual-data-binding.js"></script>
+
+  <script src="combo-dashboard.js"></script>
+  <script src="dashboard-logic.js"></script>
+
+  <!-- BEGIN: Snapshot lightbox -->
+  <div class="hidden flex fixed inset-0 z-[100] bg-slate-900/70 items-center justify-center p-6" id="snapModal"
+    role="dialog" aria-modal="true" aria-labelledby="snapTitle">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200">
+        <div>
+          <div class="font-bold text-slate-800 text-sm" id="snapTitle"></div>
+          <div class="text-[11px] text-slate-500">Snapshot del modello edificio</div>
+        </div>
+        <button type="button" id="snapClose"
+          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          aria-label="Chiudi">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="bg-slate-100 p-4 flex items-center justify-center" id="snapBody"></div>
+    </div>
+  </div>
+  <!-- END: Snapshot lightbox -->
+  <script src="manuals-actions.js"></script>
+  <div id="tkToast" class="hidden" role="status"></div>
+
+  <script src="tickets-board.js"></script>
+
+
+
+  <div id="activityInfoDlg" class="hidden fixed inset-0 z-[105] items-center justify-center p-4 bg-slate-900/50"
+    role="dialog" aria-modal="true" aria-labelledby="activityInfoTitle">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="activityInfoTitle" class="font-bold text-slate-900 text-base"></h3>
+        <button type="button" id="activityInfoClose" aria-label="Chiudi"
+          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+      </div>
+      <dl id="activityInfoFields" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 px-5 py-5 text-sm"></dl>
+      <div class="flex justify-end gap-2 px-5 py-4 border-t border-slate-200 bg-slate-50">
+        <button type="button" id="activityInfoCancel"
+          class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">Chiudi</button>
+        <button type="button" id="activityInfoTickets"
+          class="px-4 py-1.5 rounded-lg bg-[#0097a7] hover:bg-[#006978] text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1">Vai
+          ai Item</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="manualInfoDlg" class="hidden fixed inset-0 z-[105] items-center justify-center p-4 bg-slate-900/50"
+    role="dialog" aria-modal="true" aria-labelledby="manualInfoDlgTitle">
+    <div class="bg-white rounded-xl shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+        <h3 id="manualInfoDlgTitle" class="font-bold text-slate-900 text-base"></h3>
+        <button type="button" id="manualInfoDlgClose" aria-label="Chiudi"
+          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg>
+        </button>
+      </div>
+      <dl id="manualInfoDlgFields" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 px-5 py-5 text-sm"></dl>
+      <div class="flex justify-end gap-2 px-5 py-4 border-t border-slate-200 bg-slate-50">
+        <button type="button" id="manualInfoDlgCancel"
+          class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">Chiudi</button>
+        <button type="button" id="manualInfoDlgOpen"
+          class="px-4 py-1.5 rounded-lg bg-[#0097a7] hover:bg-[#006978] text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1">Apri
+          manuale</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEGIN: Generic form dialog (add manual / add ticket / add + modify activity) -->
+  <div id="fmDlg" class="hidden flex fixed inset-0 z-[110] items-center justify-center p-4 bg-slate-900/50"
+    role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+    <form id="fmForm" class="bg-white rounded-xl shadow-2xl w-full max-w-2xl overflow-hidden flex flex-col" novalidate
+      style="max-height: calc(100dvh - 2rem);">
+      <div class="flex flex-none items-center justify-between px-5 py-3 border-b border-slate-200">
+        <h3 id="fmTitle" class="font-bold text-slate-800 text-sm"></h3>
+        <button type="button" id="fmClose" aria-label="Chiudi"
+          class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"><svg
+            class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+          </svg></button>
+      </div>
+      <div id="fmFields" class="px-5 py-4 min-h-0 overflow-y-auto space-y-3"></div>
+      <p id="fmErr" class="hidden px-5 pb-3 text-xs font-semibold text-rose-600" role="alert"></p>
+      <div class="flex flex-none justify-end gap-2 px-5 py-4 border-t border-slate-200 bg-slate-50">
+        <button type="button" id="fmCancel"
+          class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-teal-500">Annulla</button>
+        <button type="submit" id="fmOk"
+          class="px-4 py-1.5 rounded-lg bg-[#0097a7] hover:bg-[#006978] text-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-1"></button>
+      </div>
+    </form>
+  </div>
+  <script src="manage-forms.js"></script>
+
+  <script src="manuals-manage.js"></script>
+
+  <script src="preset-author-search.js"></script>
+
+  <!-- BEGIN: DESIGN.md embedded as plain text (not executed, not rendered). Read it with document.getElementById("design-md").textContent -->
+  <script type="text/markdown" id="design-md" data-purpose="design-system-reference">
+</script>
+
+  <script>
+    (() => {
+      const search = document.getElementById('adminSideSearch');
+      const nav = document.getElementById('adminSideNav');
+      const count = document.getElementById('adminSideManualCount');
+      if (!search || !nav) return;
+
+      const normalize = value => (value || '').toLocaleLowerCase('it').trim();
+      let activeKey = null;
+      const getRows = () => Array.from(document.querySelectorAll('#manualsRowsContainer .manual-row'));
+
+      function renderManualList() {
+        const query = normalize(search.value);
+        const rows = getRows();
+        const visible = rows.filter(row => {
+          const title = row.dataset.title || row.querySelector('.manual-card')?.getAttribute('aria-label') || '';
+          const id = row.dataset.id || '';
+          const author = row.dataset.author || '';
+          const category = row.dataset.category || '';
+          return normalize([title, id, author, category, row.dataset.status || ''].join(' ')).includes(query);
+        });
+        nav.replaceChildren();
+        count.textContent = `${visible.length} ${visible.length === 1 ? 'manuale' : 'manuali'}`;
+
+        if (!visible.length) {
+          const empty = document.createElement('div');
+          empty.className = 'asp-manual-empty';
+          empty.textContent = query ? 'Nessun manuale trovato.' : 'Nessun manuale disponibile.';
+          nav.appendChild(empty);
+          return;
+        }
+
+        visible.forEach(row => {
+          const title = row.dataset.title || 'Manuale senza titolo';
+          const id = row.dataset.id || '—';
+          const author = row.dataset.author || '';
+          const category = row.dataset.category || '';
+          const status = row.dataset.status || '';
+          const item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'asp-manual-item';
+          item.dataset.manualId = id;
+          item.dataset.key = row.dataset.key || '';
+          if (activeKey && row.dataset.key === activeKey) item.classList.add('is-active');
+          item.setAttribute('aria-label', `Apri manuale ${title}`);
+          const top = document.createElement('div'); top.className = 'asp-manual-item-top';
+          const idBadge = document.createElement('span'); idBadge.className = 'asp-manual-id'; idBadge.textContent = `#${id}`;
+          const statusEl = document.createElement('span'); statusEl.className = 'asp-manual-status'; statusEl.textContent = status;
+          top.append(idBadge, statusEl);
+          const name = document.createElement('div'); name.className = 'asp-manual-name'; name.textContent = title;
+          const meta = document.createElement('div'); meta.className = 'asp-manual-meta'; meta.textContent = [author, category].filter(Boolean).join(' · ');
+          item.append(top, name, meta);
+          item.addEventListener('click', () => {
+            const card = row.querySelector('.manual-card');
+            if (card) card.click();
+            setActive(row.dataset.key);
+          });
+          nav.appendChild(item);
+        });
+      }
+
+      // Highlight the chosen manual in the side panel (called from the table and from the panel itself)
+      function setActive(key) {
+        activeKey = key || null;
+        let activeEl = null;
+        nav.querySelectorAll('.asp-manual-item').forEach(button => {
+          const on = !!activeKey && button.dataset.key === activeKey;
+          button.classList.toggle('is-active', on);
+          if (on) activeEl = button;
+        });
+        if (activeEl && activeEl.scrollIntoView) activeEl.scrollIntoView({ block: 'nearest' });
+      }
+      // Clicking a manual in the table runs selectManualItem(key): hook it to keep the side panel in sync
+      if (typeof window.selectManualItem === 'function') {
+        const originalSelect = window.selectManualItem;
+        window.selectManualItem = function (key) {
+          const result = originalSelect.apply(this, arguments);
+          setActive(key);
+          return result;
+        };
+      }
+      if (window.currentManualKey) setActive(window.currentManualKey);
+
+      search.addEventListener('input', renderManualList);
+      renderManualList();
+      // Refresh the side list if the main manual list is re-rendered or filtered.
+      const rowsContainer = document.getElementById('manualsRowsContainer');
+      if (rowsContainer && window.MutationObserver) {
+        new MutationObserver(() => renderManualList()).observe(rowsContainer, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-title', 'data-id', 'data-author', 'data-category', 'data-status'] });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
